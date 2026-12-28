@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ASCEND | Architecture, Construction, Interiors &amp; Renovation</title>
+  <meta name="description" content="ASCEND — Building Dreams. Elevating Living. Thoughtfully Designed. Beautifully Built. Premium architecture, construction, interior design and renovation across South India." />
+  <meta property="og:title" content="ASCEND | Architecture, Construction &amp; Interiors" />
+  <meta property="og:description" content="Building Dreams. Elevating Living. Premium quality at accessible prices across Kerala, Tamil Nadu, Karnataka, Andhra Pradesh &amp; Telangana." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#171817',
+            ivory: '#F5F3EE',
+            gold: '#B99A70',
+            stone: '#85837D',
+            borderSoft: '#E8E5DE',
+          },
+          fontFamily: {
+            heading: ['Manrope', 'Noto Sans Malayalam', 'sans-serif'],
+            body: ['Inter', 'Noto Sans Malayalam', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --charcoal: #171817;
+      --ivory: #F5F3EE;
+      --gold: #B99A70;
+      --stone: #85837D;
+      --border: #E8E5DE;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Malayalam', sans-serif;
+      background-color: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5, h6, .font-heading {
+      font-family: 'Manrope', 'Noto Sans Malayalam', sans-serif;
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #D4B483 0%, #B99A70 50%, #8C6D3F 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    /* Intro Overlay */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: #0e0f0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s ease;
+    }
+    #intro-overlay.hidden-intro {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-ambient {
+      position: absolute;
+      inset: -10%;
+      width: 120%;
+      height: 120%;
+      object-fit: cover;
+      filter: blur(42px) brightness(0.32);
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+    .intro-video-wrap {
+      position: relative;
+      z-index: 2;
+      height: 100vh;
+      max-height: 100dvh;
+      width: 100%;
+      max-width: calc(100dvh * 9 / 16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 80px rgba(0,0,0,0.75);
+    }
+    @media (max-width: 640px) {
+      .intro-video-wrap {
+        max-width: 100vw;
+        width: 100vw;
+      }
+    }
+    #intro-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      #intro-overlay { display: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/25 selection:text-charcoal">
+
+  <!-- CINEMATIC VIDEO INTRO OVERLAY -->
+  <div id="intro-overlay" role="dialog" aria-label="ASCEND Cinematic Introduction">
+    <video id="intro-ambient" class="intro-ambient hidden sm:block" muted playsinline loop preload="auto" aria-hidden="true">
+      <source src="intro.webm" type="video/webm" />
+      <source src="intro.mp4" type="video/mp4" />
+    </video>
+    <div class="intro-video-wrap bg-[#111211]">
+      <video id="intro-video" muted playsinline autoplay preload="auto" poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85">
+        <source src="intro.webm" type="video/webm" />
+        <source src="intro.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Subtle gradient scrim -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/35"></div>
+
+      <!-- End of Video Brand Reveal -->
+      <div id="intro-reveal" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-black/55 backdrop-blur-[2px] px-6 text-center opacity-0 pointer-events-none transition-opacity duration-700">
+        <div class="mb-5">
+          <svg class="h-16 w-auto mx-auto" viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ASCEND Logo">
+            <path d="M52 10L16 58L29 58L52 27L66 46H78L52 10Z" fill="url(#goldIntro)"/>
+            <path d="M62 24C62 17 69 13 80 13H99V22H80C75 22 72 24 72 27C72 30 75 31 82 32C94 34 101 38 101 47C101 56 93 61 80 61H61V52H80C86 52 90 50 90 47C90 44 87 42 80 41C68 39 62 34 62 24Z" fill="#F5F3EE"/>
+            <rect x="38" y="40" width="5" height="16" fill="#F5F3EE" opacity="0.9"/>
+            <rect x="46" y="33" width="6" height="23" fill="#B99A70"/>
+            <rect x="55" y="42" width="4" height="14" fill="#F5F3EE" opacity="0.8"/>
+            <path d="M12 66C36 55 84 55 108 66C84 59 36 59 12 66Z" fill="url(#goldIntro)"/>
+            <defs>
+              <linearGradient id="goldIntro" x1="12" y1="10" x2="108" y2="66" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#E2C799"/>
+                <stop offset="0.5" stop-color="#B99A70"/>
+                <stop offset="1" stop-color="#8C6D3F"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h2 class="font-heading text-4xl sm:text-5xl font-bold tracking-[0.22em] text-white">ASCEND<span class="text-gold">.</span></h2>
+        <p class="mt-3 text-xs sm:text-sm tracking-[0.28em] uppercase text-gold font-medium" data-i18n="intro_tag">Building Dreams. Elevating Living.</p>
+        <p class="mt-2 text-[11px] tracking-[0.22em] uppercase text-white/75">Architecture | Construction | Interiors</p>
+        <button onclick="dismissIntro()" class="mt-8 inline-flex items-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-charcoal transition hover:bg-white">
+          <span data-i18n="intro_cta">Explore Our World</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- Skip Intro Button -->
+      <button onclick="dismissIntro()" class="absolute top-5 right-5 z-20 rounded-full border border-white/25 bg-black/40 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-white backdrop-blur-md transition hover:border-gold hover:text-gold">
+        <span data-i18n="skip_intro">Skip Intro</span>
+      </button>
+
+      <!-- Progress Bar -->
+      <div class="absolute bottom-0 left-0 right-0 z-20 h-[3px] bg-white/15">
+        <div id="intro-progress" class="h-full w-0 bg-gold transition-[width] duration-150 ease-linear"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-ivory/85 backdrop-blur-md border-b border-borderSoft/70">
+    <div class="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group" aria-label="ASCEND Home">
+        <svg class="h-8 sm:h-9 w-auto" viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M52 10L16 58L29 58L52 27L66 46H78L52 10Z" fill="url(#goldNav)"/>
+          <path d="M62 24C62 17 69 13 80 13H99V22H80C75 22 72 24 72 27C72 30 75 31 82 32C94 34 101 38 101 47C101 56 93 61 80 61H61V52H80C86 52 90 50 90 47C90 44 87 42 80 41C68 39 62 34 62 24Z" fill="#171817"/>
+          <rect x="38" y="40" width="5" height="16" fill="#171817"/>
+          <rect x="46" y="33" width="6" height="23" fill="#B99A70"/>
+          <rect x="55" y="42" width="4" height="14" fill="#171817"/>
+          <path d="M12 66C36 55 84 55 108 66C84 59 36 59 12 66Z" fill="url(#goldNav)"/>
+          <defs>
+            <linearGradient id="goldNav" x1="12" y1="10" x2="108" y2="66" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#D4B483"/>
+              <stop offset="0.5" stop-color="#B99A70"/>
+              <stop offset="1" stop-color="#8C6D3F"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="leading-none">
+          <div class="font-heading text-lg sm:text-xl font-extrabold tracking-[0.18em] text-charcoal">ASCEND</div>
+          <div class="text-[8px] sm:text-[9px] font-medium tracking-[0.26em] text-stone uppercase mt-0.5">Built To Rise</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-charcoal/80">
+        <a href="#home" class="hover:text-gold transition" data-i18n="nav_home">Home</a>
+        <a href="#about" class="hover:text-gold transition" data-i18n="nav_about">About</a>
+        <a href="#services" class="hover:text-gold transition" data-i18n="nav_services">Services</a>
+        <a href="#projects" class="hover:text-gold transition" data-i18n="nav_projects">Projects</a>
+        <a href="#process" class="hover:text-gold transition" data-i18n="nav_process">Our Process</a>
+        <a href="#estimator" class="hover:text-gold transition" data-i18n="nav_estimator">Estimator</a>
+        <a href="#contact" class="hover:text-gold transition" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Toggle -->
+        <button id="lang-toggle" onclick="toggleLanguage()" class="rounded-full border border-borderSoft bg-white px-3 py-1.5 text-[11px] font-semibold text-charcoal transition hover:border-gold">
+          <span id="lang-label">EN | മലയാളം</span>
+        </button>
+
+        <!-- Replay Intro -->
+        <button onclick="replayIntro()" title="Replay Intro" class="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-borderSoft bg-white text-charcoal/70 transition hover:border-gold hover:text-gold" aria-label="Replay Intro">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+
+        <!-- Admin Trigger -->
+        <button onclick="openAdminModal()" title="Admin Dashboard" class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-borderSoft bg-white text-charcoal/70 transition hover:border-gold hover:text-gold" aria-label="Admin">
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+
+        <!-- Desktop CTA -->
+        <a href="#contact" class="hidden md:inline-flex items-center rounded-full bg-charcoal px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ivory transition hover:bg-gold hover:text-charcoal" data-i18n="nav_cta">Start Your Project</a>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-borderSoft bg-white text-charcoal" aria-label="Open Menu">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE FULLSCREEN MENU -->
+  <div id="mobile-menu" class="fixed inset-0 z-50 hidden bg-charcoal text-ivory flex flex-col justify-between p-6">
+    <div class="flex items-center justify-between">
+      <span class="font-heading text-xl font-bold tracking-[0.2em]">ASCEND<span class="text-gold">.</span></span>
+      <button onclick="toggleMobileMenu()" class="h-10 w-10 rounded-full border border-white/20 flex items-center justify-center text-white" aria-label="Close Menu">✕</button>
+    </div>
+    <nav class="flex flex-col gap-5 text-2xl font-heading font-semibold">
+      <a href="#home" onclick="toggleMobileMenu()" class="hover:text-gold" data-i18n="nav_home">Home</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="hover:text-gold" data-i18n="nav_about">About</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="hover:text-gold" data-i18n="nav_services">Services</a>
+      <a href="#projects" onclick="toggleMobileMenu()" class="hover:text-gold" data-i18n="nav_projects">Projects</a>
+      <a href="#process" onclick="toggleMobileMenu()" class="hover:text-gold" data-i18n="nav_process">Our Process</a>
+      <a href="#estimator" onclick="toggleMobileMenu()" class="hover:text-gold" data-i18n="nav_estimator">Cost Estimator</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="hover:text-gold" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="flex items-center justify-between border-t border-white/15 pt-5 text-xs text-ivory/70">
+      <button onclick="replayIntro(); toggleMobileMenu();" class="underline underline-offset-4 hover:text-gold">Replay Intro</button>
+      <span>South India</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="relative min-h-[92vh] pt-20 flex items-end overflow-hidden bg-charcoal">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85" alt="Modern luxury architecture by ASCEND" class="absolute inset-0 h-full w-full object-cover opacity-75" />
+      <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/45 to-charcoal/20"></div>
+      <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-gold mb-4" data-i18n="hero_eyebrow">Architecture • Construction • Interiors • Renovation</p>
+        <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white max-w-4xl leading-[1.08]" data-i18n="hero_title">
+          Spaces That Inspire.<br />Structures That Last.
+        </h1>
+        <p class="mt-5 max-w-2xl text-base sm:text-lg text-ivory/85 font-light leading-relaxed" data-i18n="hero_desc">
+          From the first architectural idea to the final finishing touch, ASCEND transforms your vision into beautifully designed and thoughtfully built spaces across South India.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3 sm:gap-4">
+          <a href="#projects" class="inline-flex items-center justify-center rounded-full bg-gold px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-charcoal transition hover:bg-white" data-i18n="hero_btn1">Explore Our Projects</a>
+          <a href="#contact" class="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md transition hover:border-gold hover:text-gold" data-i18n="hero_btn2">Start Your Project</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION / ABOUT -->
+    <section id="about" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-6 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold mb-3" data-i18n="about_label">Our Philosophy</p>
+          <h2 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-charcoal" data-i18n="about_title">More Than Construction. A Better Way to Build.</h2>
+          <p class="mt-6 text-stone text-base sm:text-lg leading-relaxed" data-i18n="about_p1">
+            Good architecture should combine beauty, functionality, durability, and intelligent budgeting. At ASCEND, we bring architectural vision, structural engineering discipline, and refined interior detailing under one coordinated roof.
+          </p>
+          <p class="mt-4 text-stone text-sm sm:text-base leading-relaxed" data-i18n="about_p2">
+            Serving Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, and Telangana—for first-time home builders, villa owners, commercial developers, and NRIs building back home.
+          </p>
+          <div class="mt-8 grid grid-cols-3 gap-4 border-t border-borderSoft pt-6">
+            <div>
+              <div class="font-heading text-2xl font-bold text-charcoal">5</div>
+              <div class="text-xs text-stone mt-1" data-i18n="stat_states">South Indian States</div>
+            </div>
+            <div>
+              <div class="font-heading text-2xl font-bold text-charcoal">4</div>
+              <div class="text-xs text-stone mt-1" data-i18n="stat_pillars">Core Disciplines</div>
+            </div>
+            <div>
+              <div class="font-heading text-2xl font-bold text-charcoal">3</div>
+              <div class="text-xs text-stone mt-1" data-i18n="stat_tiers">Experience Tiers</div>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 reveal">
+          <div class="relative overflow-hidden rounded-3xl aspect-[4/3] bg-charcoal">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85" alt="ASCEND architectural living space" class="h-full w-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-20 sm:py-28 bg-white border-y border-borderSoft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4 reveal">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold mb-2" data-i18n="srv_label">Services</p>
+            <h2 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight" data-i18n="srv_title">End-to-End Expertise.</h2>
+          </div>
+          <p class="text-sm text-stone max-w-md" data-i18n="srv_sub">Thoughtfully planned and coordinated from site study to final key handover.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- 01 -->
+          <article class="group overflow-hidden rounded-2xl border border-borderSoft bg-ivory reveal">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" alt="Architecture and Planning" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold text-gold tracking-widest">01</span>
+              <h3 class="mt-2 font-heading text-xl font-bold" data-i18n="srv1_t">Architecture &amp; Planning</h3>
+              <p class="mt-2 text-sm text-stone leading-relaxed" data-i18n="srv1_d">Site analysis, 2D floor plans, 3D visualisations, elevations, and working drawings.</p>
+              <a href="#contact" class="mt-4 inline-flex text-xs font-semibold uppercase tracking-[0.14em] text-charcoal group-hover:text-gold" data-i18n="explore_srv">Explore Service →</a>
+            </div>
+          </article>
+          <!-- 02 -->
+          <article class="group overflow-hidden rounded-2xl border border-borderSoft bg-ivory reveal">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80" alt="Construction" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold text-gold tracking-widest">02</span>
+              <h3 class="mt-2 font-heading text-xl font-bold" data-i18n="srv2_t">Construction</h3>
+              <p class="mt-2 text-sm text-stone leading-relaxed" data-i18n="srv2_d">Independent houses, luxury villas, commercial buildings, and turnkey execution.</p>
+              <a href="#contact" class="mt-4 inline-flex text-xs font-semibold uppercase tracking-[0.14em] text-charcoal group-hover:text-gold" data-i18n="explore_srv">Explore Service →</a>
+            </div>
+          </article>
+          <!-- 03 -->
+          <article class="group overflow-hidden rounded-2xl border border-borderSoft bg-ivory reveal">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80" alt="Interior Design" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold text-gold tracking-widest">03</span>
+              <h3 class="mt-2 font-heading text-xl font-bold" data-i18n="srv3_t">Interior Design</h3>
+              <p class="mt-2 text-sm text-stone leading-relaxed" data-i18n="srv3_d">Modular kitchens, bespoke wardrobes, living rooms, ceilings, lighting, and decor.</p>
+              <a href="#contact" class="mt-4 inline-flex text-xs font-semibold uppercase tracking-[0.14em] text-charcoal group-hover:text-gold" data-i18n="explore_srv">Explore Service →</a>
+            </div>
+          </article>
+          <!-- 04 -->
+          <article class="group overflow-hidden rounded-2xl border border-borderSoft bg-ivory reveal">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=80" alt="Renovation" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-semibold text-gold tracking-widest">04</span>
+              <h3 class="mt-2 font-heading text-xl font-bold" data-i18n="srv4_t">Renovation</h3>
+              <p class="mt-2 text-sm text-stone leading-relaxed" data-i18n="srv4_d">Complete home remodelling, kitchen upgrades, exterior refreshes, and commercial refits.</p>
+              <a href="#contact" class="mt-4 inline-flex text-xs font-semibold uppercase tracking-[0.14em] text-charcoal group-hover:text-gold" data-i18n="explore_srv">Explore Service →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS (CONCEPT PORTFOLIO) -->
+    <section id="projects" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold mb-2" data-i18n="proj_label">Portfolio (Concept Showcase)</p>
+          <h2 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight" data-i18n="proj_title">Designed With Purpose. Built With Precision.</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="project-filters">
+          <button onclick="filterProjects('all')" class="filter-btn active rounded-full bg-charcoal px-4 py-2 text-xs font-semibold text-ivory">All</button>
+          <button onclick="filterProjects('architecture')" class="filter-btn rounded-full border border-borderSoft bg-white px-4 py-2 text-xs font-semibold text-charcoal hover:border-gold">Architecture</button>
+          <button onclick="filterProjects('construction')" class="filter-btn rounded-full border border-borderSoft bg-white px-4 py-2 text-xs font-semibold text-charcoal hover:border-gold">Construction</button>
+          <button onclick="filterProjects('interior')" class="filter-btn rounded-full border border-borderSoft bg-white px-4 py-2 text-xs font-semibold text-charcoal hover:border-gold">Interior</button>
+          <button onclick="filterProjects('renovation')" class="filter-btn rounded-full border border-borderSoft bg-white px-4 py-2 text-xs font-semibold text-charcoal hover:border-gold">Renovation</button>
+        </div>
+      </div>
+      <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <p class="mt-6 text-xs text-stone">* Demonstration concept projects shown for visual presentation until live client case studies are uploaded via the admin panel.</p>
+    </section>
+
+    <!-- EXPERIENCE LEVELS -->
+    <section class="py-20 sm:py-28 bg-charcoal text-ivory">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold mb-2">Experience Levels</p>
+          <h2 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight" data-i18n="tier_title">Quality Shouldn’t Be Out of Reach.</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="rounded-3xl border border-white/15 bg-white/5 p-8 reveal">
+            <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">Essential</p>
+            <h3 class="mt-3 font-heading text-2xl font-bold">Budget Friendly</h3>
+            <p class="mt-3 text-sm text-ivory/75 leading-relaxed">Smart design and practical construction solutions tailored for efficient space usage and long-term durability.</p>
+            <a href="#estimator" class="mt-6 inline-flex text-xs font-semibold uppercase tracking-[0.16em] text-gold hover:text-white">Estimate Cost →</a>
+          </div>
+          <div class="rounded-3xl border border-gold bg-white/10 p-8 reveal">
+            <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">Signature • Popular</p>
+            <h3 class="mt-3 font-heading text-2xl font-bold">Affordable Premium</h3>
+            <p class="mt-3 text-sm text-ivory/85 leading-relaxed">Balanced aesthetics, elevated materials, refined lighting, and thoughtful functionality across every room.</p>
+            <a href="#estimator" class="mt-6 inline-flex text-xs font-semibold uppercase tracking-[0.16em] text-gold hover:text-white">Estimate Cost →</a>
+          </div>
+          <div class="rounded-3xl border border-white/15 bg-white/5 p-8 reveal">
+            <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">Luxe</p>
+            <h3 class="mt-3 font-heading text-2xl font-bold">High-End Luxury</h3>
+            <p class="mt-3 text-sm text-ivory/75 leading-relaxed">Bespoke architecture, curated stone &amp; glass facades, custom interiors, and signature finishing craftsmanship.</p>
+            <a href="#estimator" class="mt-6 inline-flex text-xs font-semibold uppercase tracking-[0.16em] text-gold hover:text-white">Estimate Cost →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12 reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold mb-2" data-i18n="proc_label">Our Process</p>
+        <h2 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight" data-i18n="proc_title">Six Clear Steps From Idea to Handover.</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        <div class="rounded-2xl border border-borderSoft bg-white p-5 reveal"><span class="text-xs font-bold text-gold">01</span><h3 class="mt-2 font-heading font-bold">Discover</h3><p class="mt-1 text-xs text-stone">Vision, budget &amp; site discussion.</p></div>
+        <div class="rounded-2xl border border-borderSoft bg-white p-5 reveal"><span class="text-xs font-bold text-gold">02</span><h3 class="mt-2 font-heading font-bold">Plan</h3><p class="mt-1 text-xs text-stone">Space planning &amp; 2D layouts.</p></div>
+        <div class="rounded-2xl border border-borderSoft bg-white p-5 reveal"><span class="text-xs font-bold text-gold">03</span><h3 class="mt-2 font-heading font-bold">Design</h3><p class="mt-1 text-xs text-stone">3D views &amp; material curation.</p></div>
+        <div class="rounded-2xl border border-borderSoft bg-white p-5 reveal"><span class="text-xs font-bold text-gold">04</span><h3 class="mt-2 font-heading font-bold">Estimate</h3><p class="mt-1 text-xs text-stone">Transparent BOQ &amp; timeline.</p></div>
+        <div class="rounded-2xl border border-borderSoft bg-white p-5 reveal"><span class="text-xs font-bold text-gold">05</span><h3 class="mt-2 font-heading font-bold">Execute</h3><p class="mt-1 text-xs text-stone">Quality-controlled site build.</p></div>
+        <div class="rounded-2xl border border-borderSoft bg-white p-5 reveal"><span class="text-xs font-bold text-gold">06</span><h3 class="mt-2 font-heading font-bold">Handover</h3><p class="mt-1 text-xs text-stone">Final inspection &amp; key delivery.</p></div>
+      </div>
+    </section>
+
+    <!-- SMART COST ESTIMATOR -->
+    <section id="estimator" class="py-20 sm:py-28 bg-white border-y border-borderSoft">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold mb-2" data-i18n="est_label">Smart Cost Estimator</p>
+          <h2 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight" data-i18n="est_title">Plan Your Budget With Clarity.</h2>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 rounded-3xl border border-borderSoft bg-ivory p-6 sm:p-8">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1.5">Service</label>
+              <select id="est-service" onchange="calculateEstimate()" class="w-full rounded-xl border border-borderSoft bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
+                <option value="construction">Construction</option>
+                <option value="complete">Complete Project (Arch + Build + Interior)</option>
+                <option value="interior">Interior Design</option>
+                <option value="renovation">Renovation</option>
+                <option value="architecture">Architecture &amp; Planning</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1.5">State</label>
+              <select id="est-state" onchange="calculateEstimate()" class="w-full rounded-xl border border-borderSoft bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
+                <option value="1">Kerala</option>
+                <option value="1.02">Karnataka</option>
+                <option value="0.98">Tamil Nadu</option>
+                <option value="0.96">Andhra Pradesh</option>
+                <option value="1">Telangana</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1.5">Built-up Area (sq.ft.)</label>
+              <input id="est-area" type="number" value="2000" min="300" max="50000" step="100" oninput="calculateEstimate()" class="w-full rounded-xl border border-borderSoft bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1.5">Experience Level</label>
+              <select id="est-tier" onchange="calculateEstimate()" class="w-full rounded-xl border border-borderSoft bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none">
+                <option value="essential">Essential (Budget Friendly)</option>
+                <option value="signature" selected>Signature (Affordable Premium)</option>
+                <option value="luxe">Luxe (High-End Luxury)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1.5">Floors</label>
+              <input id="est-floors" type="number" value="2" min="1" max="10" oninput="calculateEstimate()" class="w-full rounded-xl border border-borderSoft bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-1.5">Bedrooms</label>
+              <input id="est-beds" type="number" value="3" min="1" max="15" oninput="calculateEstimate()" class="w-full rounded-xl border border-borderSoft bg-white px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+            </div>
+          </div>
+          <div class="lg:col-span-5 rounded-3xl bg-charcoal text-ivory p-6 sm:p-8">
+            <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold">Preliminary Estimate Range</p>
+            <div id="est-total" class="mt-3 font-heading text-3xl sm:text-4xl font-bold text-white">₹42.0L – ₹48.3L</div>
+            <p id="est-rate-note" class="mt-2 text-xs text-ivory/65">Calculated using configurable baseline rates.</p>
+            <div class="mt-6 border-t border-white/15 pt-4 text-xs text-ivory/80 leading-relaxed">
+              This is a preliminary estimate, not a final quotation. Final pricing depends on site conditions, design, materials, and project specifications.
+            </div>
+            <a href="#contact" onclick="prefillEnquiryFromEstimator()" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-gold px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-charcoal transition hover:bg-white">Request Detailed Quotation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / ENQUIRY FORM -->
+    <section id="contact" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 reveal">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold mb-2" data-i18n="cnt_label">Start Your Project</p>
+          <h2 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight" data-i18n="cnt_title">Your Next Chapter Starts With a Space.</h2>
+          <p class="mt-4 text-stone text-sm sm:text-base leading-relaxed">Share your project details and our team will reach out to schedule a consultation.</p>
+          <div class="mt-8 space-y-3 text-sm">
+            <div><span class="text-stone">Phone / WhatsApp:</span> <a id="display-phone" href="tel:+919000000000" class="font-semibold text-charcoal hover:text-gold">+91 90000 00000</a></div>
+            <div><span class="text-stone">Email:</span> <a id="display-email" href="mailto:hello@ascendstudios.in" class="font-semibold text-charcoal hover:text-gold">hello@ascendstudios.in</a></div>
+            <div><span class="text-stone">Region:</span> <span class="font-medium text-charcoal">Kerala • Tamil Nadu • Karnataka • Andhra Pradesh • Telangana</span></div>
+          </div>
+        </div>
+        <form id="enquiry-form" onsubmit="submitEnquiry(event)" class="lg:col-span-7 rounded-3xl border border-borderSoft bg-white p-6 sm:p-8 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input required id="enq-name" type="text" placeholder="Full Name *" class="w-full rounded-xl border border-borderSoft bg-ivory/60 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+            <input required id="enq-phone" type="tel" placeholder="Phone Number *" class="w-full rounded-xl border border-borderSoft bg-ivory/60 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input id="enq-email" type="email" placeholder="Email Address" class="w-full rounded-xl border border-borderSoft bg-ivory/60 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+            <input id="enq-location" type="text" placeholder="Project Location (City, State)" class="w-full rounded-xl border border-borderSoft bg-ivory/60 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <select id="enq-service" class="w-full rounded-xl border border-borderSoft bg-ivory/60 px-4 py-3 text-sm focus:border-gold focus:outline-none">
+              <option value="Construction">Construction</option>
+              <option value="Architecture & Planning">Architecture &amp; Planning</option>
+              <option value="Interior Design">Interior Design</option>
+              <option value="Renovation">Renovation</option>
+              <option value="Complete Project">Complete Project</option>
+            </select>
+            <input id="enq-area" type="text" placeholder="Built-up Area (sq.ft.)" class="w-full rounded-xl border border-borderSoft bg-ivory/60 px-4 py-3 text-sm focus:border-gold focus:outline-none" />
+          </div>
+          <textarea id="enq-notes" rows="3" placeholder="Tell us about your dream space..." class="w-full rounded-xl border border-borderSoft bg-ivory/60 px-4 py-3 text-sm focus:border-gold focus:outline-none"></textarea>
+          <button type="submit" class="w-full rounded-full bg-charcoal px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-ivory transition hover:bg-gold hover:text-charcoal">Let’s Build Together →</button>
+          <div id="enq-status" class="hidden rounded-xl bg-green-50 border border-green-200 px-4 py-3 text-xs text-green-800"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal text-ivory/75 border-t border-white/10 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="font-heading font-bold tracking-[0.2em] text-white">ASCEND.</span>
+        <span class="ml-2 text-ivory/60">Building Dreams. Elevating Living.</span>
+      </div>
+      <div>© 2026 ASCEND. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a id="whatsapp-fab" href="https://wa.me/919000000000?text=Hello%20ASCEND%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 p-3.5">
+    <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24"><path d="M12.03 2C6.5 2 2 6.49 2 12.02c0 1.76.46 3.48 1.33 5L2 22l5.12-1.31a10.02 10.02 0 0 0 4.91 1.28h.01c5.52 0 10.02-4.49 10.02-10.02S17.56 2 12.03 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36h.55c.18 0 .41-.07.64.49.24.58.81 1.98.88 2.13.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.66.78 1.95.92.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/></svg>
+  </a>
+
+  <!-- ADMIN MODAL -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-2xl rounded-3xl bg-white p-6 sm:p-8 shadow-2xl max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-heading text-xl font-bold">ASCEND Admin Panel</h3>
+        <button onclick="closeAdminModal()" class="h-8 w-8 rounded-full border border-borderSoft text-charcoal">✕</button>
+      </div>
+      <div id="admin-login">
+        <p class="text-sm text-stone mb-3">Enter admin PIN (Demo PIN: <strong>2026</strong>):</p>
+        <div class="flex gap-2">
+          <input id="admin-pin" type="password" placeholder="PIN" class="flex-1 rounded-xl border border-borderSoft px-4 py-2.5 text-sm" />
+          <button onclick="loginAdmin()" class="rounded-xl bg-charcoal px-5 py-2.5 text-xs font-semibold text-ivory">Unlock</button>
+        </div>
+        <p id="admin-err" class="hidden mt-2 text-xs text-red-600">Incorrect PIN.</p>
+      </div>
+      <div id="admin-content" class="hidden space-y-6">
+        <div>
+          <h4 class="font-semibold text-sm mb-2">Contact &amp; WhatsApp</h4>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input id="adm-phone" type="text" class="rounded-xl border border-borderSoft px-3 py-2 text-sm" placeholder="+91 90000 00000" />
+            <input id="adm-email" type="email" class="rounded-xl border border-borderSoft px-3 py-2 text-sm" placeholder="hello@ascendstudios.in" />
+          </div>
+          <button onclick="saveAdminSettings()" class="mt-3 rounded-full bg-gold px-5 py-2 text-xs font-semibold text-charcoal">Save Contact Settings</button>
+        </div>
+        <div>
+          <h4 class="font-semibold text-sm mb-2">Submitted Enquiries</h4>
+          <div id="adm-enquiries" class="space-y-2 text-xs text-stone">No enquiries yet.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Intro Controller
+    const introOverlay = document.getElementById('intro-overlay');
+    const introVideo = document.getElementById('intro-video');
+    const introAmbient = document.getElementById('intro-ambient');
+    const introProgress = document.getElementById('intro-progress');
+    const introReveal = document.getElementById('intro-reveal');
+
+    function dismissIntro() {
+      introOverlay.classList.add('hidden-intro');
+      if (introVideo) introVideo.pause();
+      if (introAmbient) introAmbient.pause();
+      sessionStorage.setItem('ascend_intro_seen', '1');
+    }
+
+    function replayIntro() {
+      introReveal.classList.add('opacity-0', 'pointer-events-none');
+      introOverlay.classList.remove('hidden-intro');
+      if (introVideo) {
+        introVideo.currentTime = 0;
+        introVideo.play().catch(() => {});
+      }
+      if (introAmbient) {
+        introAmbient.currentTime = 0;
+        introAmbient.play().catch(() => {});
+      }
+    }
+
+    if (introVideo) {
+      introVideo.addEventListener('timeupdate', () => {
+        if (introVideo.duration > 0) {
+          const pct = (introVideo.currentTime / introVideo.duration) * 100;
+          introProgress.style.width = pct + '%';
+          if (pct >= 88) {
+            introReveal.classList.remove('opacity-0', 'pointer-events-none');
+          }
+        }
+      });
+      introVideo.addEventListener('ended', () => {
+        introProgress.style.width = '100%';
+        introReveal.classList.remove('opacity-0', 'pointer-events-none');
+      });
+      introVideo.addEventListener('error', () => {
+        introReveal.classList.remove('opacity-0', 'pointer-events-none');
+      });
+    }
+
+    if (sessionStorage.getItem('ascend_intro_seen') === '1') {
+      introOverlay.classList.add('hidden-intro');
+    }
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Mobile Menu
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Portfolio Data
+    const conceptProjects = [
+      { title: 'Courtyard Residence (Concept)', loc: 'Kozhikode, Kerala', cat: 'architecture', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Minimalist Glass Villa (Concept)', loc: 'Kochi, Kerala', cat: 'construction', img: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Warm Oak Living Suite (Concept)', loc: 'Bengaluru, Karnataka', cat: 'interior', img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Boutique Commercial Hub (Concept)', loc: 'Coimbatore, Tamil Nadu', cat: 'architecture', img: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Heritage Home Remodel (Concept)', loc: 'Thrissur, Kerala', cat: 'renovation', img: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80' },
+      { title: 'Modular Culinary Studio (Concept)', loc: 'Hyderabad, Telangana', cat: 'interior', img: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80' },
+    ];
+
+    function filterProjects(cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-charcoal', 'text-ivory');
+        b.classList.add('border', 'border-borderSoft', 'bg-white', 'text-charcoal');
+      });
+      event?.target?.classList?.add('bg-charcoal', 'text-ivory');
+      event?.target?.classList?.remove('border', 'border-borderSoft', 'bg-white', 'text-charcoal');
+
+      const list = cat === 'all' ? conceptProjects : conceptProjects.filter(p => p.cat === cat);
+      document.getElementById('projects-grid').innerHTML = list.map(p => `
+        <article class="group overflow-hidden rounded-2xl border border-borderSoft bg-white">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="${p.img}" alt="${p.title}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+          </div>
+          <div class="p-5">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">${p.cat}</span>
+            <h3 class="mt-1 font-heading font-bold text-lg">${p.title}</h3>
+            <p class="text-xs text-stone mt-1">${p.loc}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+    filterProjects('all');
+
+    // Cost Estimator
+    const baseRates = {
+      construction: { essential: 1850, signature: 2250, luxe: 2850 },
+      complete: { essential: 2350, signature: 2950, luxe: 3800 },
+      interior: { essential: 900, signature: 1350, luxe: 1950 },
+      renovation: { essential: 1100, signature: 1550, luxe: 2200 },
+      architecture: { essential: 90, signature: 140, luxe: 220 }
+    };
+
+    function formatINR(val) {
+      if (val >= 10000000) return '₹' + (val / 10000000).toFixed(2) + ' Cr';
+      return '₹' + (val / 100000).toFixed(1) + 'L';
+    }
+
+    function calculateEstimate() {
+      const srv = document.getElementById('est-service').value;
+      const tier = document.getElementById('est-tier').value;
+      const area = parseFloat(document.getElementById('est-area').value) || 0;
+      const stateMult = parseFloat(document.getElementById('est-state').value) || 1;
+      const rate = baseRates[srv][tier] * stateMult;
+      const low = area * rate;
+      const high = low * 1.15;
+      document.getElementById('est-total').textContent = `${formatINR(low)} – ${formatINR(high)}`;
+      document.getElementById('est-rate-note').textContent = `Indicative baseline: ~₹${Math.round(rate).toLocaleString('en-IN')} / sq.ft.`;
+    }
+    calculateEstimate();
+
+    function prefillEnquiryFromEstimator() {
+      document.getElementById('enq-area').value = document.getElementById('est-area').value + ' sq.ft.';
+    }
+
+    // Enquiry Form
+    function submitEnquiry(e) {
+      e.preventDefault();
+      const entry = {
+        name: document.getElementById('enq-name').value.trim(),
+        phone: document.getElementById('enq-phone').value.trim(),
+        service: document.getElementById('enq-service').value,
+        location: document.getElementById('enq-location').value.trim(),
+        area: document.getElementById('enq-area').value.trim(),
+        time: new Date().toLocaleString()
+      };
+      const existing = JSON.parse(localStorage.getItem('ascend_enquiries') || '[]');
+      existing.unshift(entry);
+      localStorage.setItem('ascend_enquiries', JSON.stringify(existing));
+      const status = document.getElementById('enq-status');
+      status.textContent = 'Thank you! Your enquiry has been saved locally for this demo session.';
+      status.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // Admin Modal
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      document.getElementById('admin-modal').classList.add('flex');
+    }
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+      document.getElementById('admin-modal').classList.remove('flex');
+    }
+    function loginAdmin() {
+      if (document.getElementById('admin-pin').value === '2026') {
+        document.getElementById('admin-login').classList.add('hidden');
+        document.getElementById('admin-content').classList.remove('hidden');
+        const list = JSON.parse(localStorage.getItem('ascend_enquiries') || '[]');
+        document.getElementById('adm-enquiries').innerHTML = list.length
+          ? list.map(i => `<div class="rounded-xl border border-borderSoft p-3 bg-ivory"><strong>${i.name}</strong> (${i.phone}) — ${i.service} • ${i.location || 'N/A'} • ${i.area || ''}</div>`).join('')
+          : 'No enquiries yet.';
+      } else {
+        document.getElementById('admin-err').classList.remove('hidden');
+      }
+    }
+    function saveAdminSettings() {
+      const p = document.getElementById('adm-phone').value.trim();
+      const em = document.getElementById('adm-email').value.trim();
+      if (p) {
+        document.getElementById('display-phone').textContent = p;
+        document.getElementById('display-phone').href = 'tel:' + p.replace(/\s+/g, '');
+        document.getElementById('whatsapp-fab').href = 'https://wa.me/' + p.replace(/\D/g, '');
+      }
+      if (em) {
+        document.getElementById('display-email').textContent = em;
+        document.getElementById('display-email').href = 'mailto:' + em;
+      }
+      closeAdminModal();
+    }
+
+    // Bilingual EN / Malayalam
+    let currentLang = 'en';
+    const dict = {
+      ml: {
+        nav_home: 'ഹോം',
+        nav_about: 'ഞങ്ങളെക്കുറിച്ച്',
+        nav_services: 'സേവനങ്ങൾ',
+        nav_projects: 'പ്രൊജക്റ്റുകൾ',
+        nav_process: 'പ്രക്രിയ',
+        nav_estimator: 'എസ്റ്റിമേറ്റർ',
+        nav_contact: 'ബന്ധപ്പെടുക',
+        nav_cta: 'പ്രൊജക്റ്റ് തുടങ്ങാം',
+        hero_title: 'മനസ്സിനെ തൊടുന്ന ഇടങ്ങൾ.<br />കാലത്തെ അതിജീവിക്കുന്ന നിർമ്മാണം.',
+        hero_desc: 'ആദ്യ ആശയം മുതൽ അവസാന ഫിനിഷിംഗ് വരെ, നിങ്ങളുടെ സ്വപ്നങ്ങളെ മനോഹരവും ഈടുറ്റതുമായ ഇടങ്ങളാക്കി ASCEND മാറ്റുന്നു.',
+        hero_btn1: 'പ്രൊജക്റ്റുകൾ കാണുക',
+        hero_btn2: 'പ്രൊജക്റ്റ് തുടങ്ങാം',
+        about_label: 'ഞങ്ങളുടെ തത്വശാസ്ത്രം',
+        about_title: 'നിർമ്മാണത്തിനപ്പുറം, മികച്ചൊരു നിർമ്മാണ രീതി.',
+        srv_label: 'സേവനങ്ങൾ',
+        srv_title: 'സമഗ്ര നിർമ്മാണ പരിഹാരങ്ങൾ.',
+        srv1_t: 'ആർക്കിടെക്ചർ & പ്ലാനിംഗ്',
+        srv2_t: 'കൺസ്ട്രക്ഷൻ',
+        srv3_t: 'ഇന്റീരിയർ ഡിസൈൻ',
+        srv4_t: 'റിനൊവേഷൻ',
+        explore_srv: 'കൂടുതൽ അറിയുക →',
+        skip_intro: 'സ്കിപ്പ് ചെയ്യുക',
+        intro_cta: 'ഞങ്ങളുടെ ലോകത്തേക്ക്'
+      }
+    };
+    const originals = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      originals[el.getAttribute('data-i18n')] = el.innerHTML;
+    });
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ml' : 'en';
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.innerHTML = currentLang === 'ml' && dict.ml[key] ? dict.ml[key] : originals[key];
+      });
+    }
+  </script>
+</body>
+</html>
